@@ -143,5 +143,150 @@ export const megaMenuData = [
         subCategory: [
           {
             subCategoryName: "Handbags",
-
+            link: "/women/category/subCategory/handbags",
+          },
+          {
+            subCategoryName: "Jewelry",
+            link: "/women/category/subCategory/jewelry",
+          },
+          {
+            subCategoryName: "Scarves",
+            link: "/women/category/subCategory/scarves",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    MainCategoryName: "Kids & Baby",
+    link: "/kids",
+    featured: {
+      title: "Kids & Baby Special",
+      description: "Adorable styles for the little ones",
+      buttonText: "Shop Kids",
+      buttonLink: "/kids",
+    },
+    Category: [
+      {
+        categoryName: "Boys",
+        link: "/kids/category/boys",
+        subCategory: [
+          {
+            subCategoryName: "T-Shirts",
+            link: "/kids/category/subCategory/t-shirts",
+          },
+          {
+            subCategoryName: "Shorts",
+            link: "/kids/category/subCategory/shorts",
+          },
+          {
+            subCategoryName: "Ethnic Wear",
+            link: "/kids/category/subCategory/ethnic-wear",
+          },
+        ],
+      },
+      {
+        categoryName: "Girls",
+        link: "/kids/category/girls",
+        subCategory: [
+          {
+            subCategoryName: "Frocks",
+            link: "/kids/category/subCategory/frocks",
+          },
+          {
+            subCategoryName: "Leggings",
+            link: "/kids/category/subCategory/leggings",
+          },
+          {
+            subCategoryName: "Sets",
+            link: "/kids/category/subCategory/sets",
+          },
+        ],
+      },
+      {
+        categoryName: "Baby",
+        link: "/kids/category/baby",
+        subCategory: [
+          {
+            subCategoryName: "Onesies",
+            link: "/kids/category/subCategory/onesies",
+          },
+          {
+            subCategoryName: "Rompers",
+            link: "/kids/category/subCategory/rompers",
+          },
+          {
+            subCategoryName: "Newborn Sets",
+            link: "/kids/category/subCategory/newborn-sets",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    MainCategoryName: "Seasonal Trends",
+    link: "/seasonal",
+    featured: {
+      title: "Seasonal Picks",
+      description: "Explore the best of seasonal fashion",
+      buttonText: "View Trends",
+      buttonLink: "/seasonal",
+    },
+    Category: [
+      {
+        categoryName: "Winter Collection",
+        link: "/seasonal/category/winter",
+        subCategory: [
+          {
+            subCategoryName: "Jackets",
+            link: "/seasonal/category/subCategory/jackets",
+          },
+          {
+            subCategoryName: "Sweaters",
+            link: "/seasonal/category/subCategory/sweaters",
+          },
+          {
+            subCategoryName: "Thermals",
+            link: "/seasonal/category/subCategory/thermals",
+          },
+        ],
+      },
+      {
+        categoryName: "Summer Styles",
+        link: "/seasonal/category/summer",
+        subCategory: [
+          {
+            subCategoryName: "Shorts",
+            link: "/seasonal/category/subCategory/shorts",
+          },
+          {
+            subCategoryName: "T-Shirts",
+            link: "/seasonal/category/subCategory/t-shirts",
+          },
+          {
+            subCategoryName: "Cotton Dresses",
+            link: "/seasonal/category/subCategory/cotton-dresses",
+          },
+        ],
+      },
+      {
+        categoryName: "Festive Wear",
+        link: "/seasonal/category/festive",
+        subCategory: [
+          {
+            subCategoryName: "Men's Kurta",
+            link: "/seasonal/category/subCategory/mens-kurta",
+          },
+          {
+            subCategoryName: "Women's Saree",
+            link: "/seasonal/category/subCategory/womens-saree",
+          },
+          {
+            subCategoryName: "Kids Festive",
+            link: "/seasonal/category/subCategory/kids-festive",
+          },
+        ],
+      },
+    ],
+  },
 ];
