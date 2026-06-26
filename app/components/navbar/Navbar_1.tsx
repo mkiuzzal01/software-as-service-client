@@ -152,8 +152,91 @@ export default function Navbar_1() {
             </div>
           </div>
 
+          {/* Mobile Menu */}
+          {isMobileMenuOpen && (
+            <div className="md:hidden border-t border-green-500/30 bg-green-600 pb-4">
+              <div className="py-4 space-y-4">
+                {/* Mobile Search */}
+                <div className="flex">
+                  <input
+                    type="text"
+                    placeholder="Search the store"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="flex-1 px-4 ring-1 ring-amber-300
+                   focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white"
+                  />
+                  <button
+                    onClick={handleSearchSubmit}
+                    className="bg-yellow-400 hover:bg-yellow-500 text-green-800 px-4 py-2 font-bold"
+                  >
+                    SEARCH
+                  </button>
+                </div>
 
+                {/* Mobile Contact */}
+                <div className="flex items-center space-x-2 text-white px-4">
+                  <Phone className="w-5 h-5" />
+                  <span>CALL : 1234 567 890</span>
+                </div>
+
+                {/* Mobile Navigation */}
+                <div className="space-y-2">
+                  {navigationItems.map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <div key={item.href}>
+                        {item.hasDropdown && item.dropdownItems ? (
+                          <div>
+                            <button
+                              onClick={() => toggleMobileDropdown(item.label)}
+                              className="flex items-center justify-between w-full px-4 py-3 text-white hover:bg-green-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <IconComponent className="w-5 h-5" />
+                                <span>{item.label}</span>
+                              </div>
+                              <ChevronDown
+                                className={`w-4 h-4 transition-transform duration-200 ${
+                                  mobileDropdownOpen === item.label
+                                    ? "rotate-180"
+                                    : ""
+                                }`}
+                              />
+                            </button>
+                            {mobileDropdownOpen === item.label && (
+                              <div className="bg-green-500/30 ml-8 space-y-1">
+                                {item.dropdownItems.map((dropdownItem) => (
+                                  <a
+                                    key={dropdownItem.href}
+                                    href={dropdownItem.href}
+                                    className="block px-4 py-2 text-white hover:bg-green-400/50 transition-colors"
+                                  >
+                                    {dropdownItem.label}
+                                  </a>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <a
+                            href={item.href}
+                            className="flex items-center space-x-3 px-4 py-3 text-white hover:bg-green-500 transition-colors"
+                          >
+                            <IconComponent className="w-5 h-5" />
+                            <span>{item.label}</span>
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </header>
+
     </div>
   );
 }
