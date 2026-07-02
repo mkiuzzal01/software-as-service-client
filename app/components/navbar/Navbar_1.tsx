@@ -237,6 +237,77 @@ export default function Navbar_1() {
         </div>
       </header>
 
+      {/* Yellow Navigation Bar */}
+      <nav className="relative shadow-lg">
+        {/* Background layer */}
+        <div className="bg-green-800 h-16"></div>
+
+        {/* Main Navigation Bar with Angled Corners */}
+        <div
+          className="absolute inset-0  bg-yellow-400 mx-4"
+          style={{
+            clipPath:
+              "polygon(30px 0%, calc(100% - 30px) 0%, 100% 100%, 0% 100%)",
+          }}
+        >
+          {/* Navigation Content */}
+          <div className="container mx-auto px-8 h-full">
+            <div className="hidden md:flex items-center justify-center h-full">
+              {navigationItems.map((item, index) => {
+                const IconComponent = item.icon;
+
+                if (item.hasDropdown && item.dropdownItems) {
+                  return (
+                    <DropdownMenu key={item.href}>
+                      <DropdownMenuTrigger className="group flex items-center space-x-2 px-6 py-4 text-gray-800 font-semibold hover:bg-yellow-300/50 transition-all duration-300 relative focus:outline-none">
+                        <IconComponent className="w-5 h-5 text-gray-700 group-hover:text-gray-900 group-hover:scale-110 transition-all duration-300" />
+                        <span className="group-hover:text-gray-900">
+                          {item.label}
+                        </span>
+                        <ChevronDown className="w-4 h-4 text-gray-600 group-hover:text-gray-800 transition-colors" />
+
+                        {/* Hover Effect */}
+                        <div className="absolute inset-0 bg-yellow-300/30 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center opacity-0 group-hover:opacity-100 -z-10"></div>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="bg-white border border-gray-200 shadow-lg min-w-48">
+                        {item.dropdownItems.map((dropdownItem) => (
+                          <DropdownMenuItem
+                            key={dropdownItem.href}
+                            className="cursor-pointer hover:bg-gray-100"
+                          >
+                            <a
+                              href={dropdownItem.href}
+                              className="w-full px-3 py-2 text-gray-700 hover:text-gray-900"
+                            >
+                              {dropdownItem.label}
+                            </a>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  );
+                }
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="group flex items-center space-x-2 px-6 py-4 text-gray-800 font-semibold hover:bg-yellow-300/50 transition-all duration-300 relative"
+                  >
+                    <IconComponent className="w-5 h-5 text-gray-700 group-hover:text-gray-900 group-hover:scale-110 transition-all duration-300" />
+                    <span className="group-hover:text-gray-900">
+                      {item.label}
+                    </span>
+
+                    {/* Hover Effect */}
+                    <div className="absolute inset-0 bg-yellow-300/30 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center opacity-0 group-hover:opacity-100 -z-10"></div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }
