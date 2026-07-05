@@ -260,6 +260,95 @@ export default function Navbar_2() {
         )}
       </header>
 
+      {(isMobileMenuOpen || isClosingMenu) && (
+        <>
+          <div
+            onClick={handleCloseMobileMenu}
+            className={cn(
+              "fixed inset-0 bg-black bg-opacity-50 z-40",
+              "transition-opacity duration-300 ease-in-out",
+              isClosingMenu ? "opacity-0" : "opacity-100"
+            )}
+          />
+
+          <div
+            className={cn(
+              "fixed top-0 right-0 w-3/4 h-full bg-white z-50 shadow-2xl p-4",
+              "overflow-y-auto flex flex-col",
+              "transition-transform duration-400 ease-in-out",
+              isClosingMenu ? "translate-x-full" : "translate-x-0"
+            )}
+          >
+            <div className="flex justify-between items-center mb-4">
+              {/* <Image src={logo} alt="Logo" width={60} height={40} /> */}
+              <h1>Logo</h1>
+              <button
+                onClick={handleCloseMobileMenu}
+                className="p-2 rounded-full hover:bg-gray-100"
+              >
+                <X size={24} />
+              </button>
+            </div>
+            <div className="border-t border-gray-200 my-2"></div>
+
+            <div className="mt-4">
+              {megaMenuData.map((mainCat, idx) => (
+                <div key={idx} className="mb-2 border-b border-gray-100">
+                  <button
+                    onClick={() =>
+                      setExpandedAccordion((prev) =>
+                        prev === idx ? false : idx
+                      )
+                    }
+                    className="w-full flex justify-between items-center p-2 hover:bg-gray-50"
+                  >
+                    <Link href={mainCat.link} onClick={handleCloseMobileMenu}>
+                      <span className="font-medium">
+                        {mainCat.MainCategoryName}
+                      </span>
+                    </Link>
+                    <ChevronDown
+                      size={16}
+                      className={cn(
+                        "transition-transform duration-200",
+                        expandedAccordion === idx ? "rotate-180" : "rotate-0"
+                      )}
+                    />
+                  </button>
+
+                  {expandedAccordion === idx && (
+                    <div className="pl-4 py-2">
+                      {mainCat.Category?.map((cat, i) => (
+                        <div key={i} className="mb-4">
+                          <Link href={cat.link} onClick={handleCloseMobileMenu}>
+                            <h4 className="font-semibold text-sm mb-2">
+                              {cat.categoryName}
+                            </h4>
+                          </Link>
+                          <ul className="pl-2 mt-0 list-none">
+                            {cat.subCategory?.map((sub, j) => (
+                              <li key={j} className="mb-1">
+                                <Link
+                                  href={sub.link}
+                                  onClick={handleCloseMobileMenu}
+                                >
+                                  <span className="text-sm hover:text-orange-500">
+                                    {sub.subCategoryName}
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
