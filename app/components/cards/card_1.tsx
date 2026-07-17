@@ -60,6 +60,79 @@ export function Card_1({ product }: any) {
         </div>
       </div>
 
+      {/* Product Details */}
+      <div className="p-4">
+        {/* Brand */}
+        <p className="text-sm text-gray-600 mb-1">{product.brand}</p>
+
+        {/* Product Name */}
+        <h3 className="text-lg font-semibold text-gray-800 mb-2 line-clamp-2 leading-tight">
+          {product.name}
+        </h3>
+
+        {/* Rating */}
+        <div className="flex items-center space-x-1 mb-3">
+          <div className="flex space-x-1">
+            {[...Array(5)].map((_, i) => (
+              <Star
+                key={i}
+                className={`w-4 h-4 ${
+                  i < Math.floor(product.rating)
+                    ? "text-yellow-400 fill-current"
+                    : "text-gray-300"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-sm text-gray-600">{product.rating}</span>
+          <span className="text-xs text-gray-500">({product.reviews})</span>
+        </div>
+
+        {/* Color Options */}
+        {product.colors.length > 1 && (
+          <div className="mb-3">
+            <div className="flex space-x-2">
+              {product.colors.slice(0, 3).map((color, index) => (
+                <button
+                  key={color}
+                  style={{
+                    backgroundColor:
+                      index === 0
+                        ? "#374151"
+                        : index === 1
+                        ? "#9CA3AF"
+                        : "#F3F4F6",
+                  }}
+                  title={color}
+                />
+              ))}
+              {product.colors.length > 3 && (
+                <div className="w-6 h-6 rounded-full border-2 border-gray-300 bg-gray-100 flex items-center justify-center">
+                  <span className="text-xs text-gray-600">
+                    +{product.colors.length - 3}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Price */}
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="flex items-center space-x-2">
+              <span className="text-xl font-bold text-green-600">
+                ${product.price.toFixed(2)}
+              </span>
+              {product.originalPrice > product.price && (
+                <span className="text-sm text-gray-500 line-through">
+                  ${product.originalPrice.toFixed(2)}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
