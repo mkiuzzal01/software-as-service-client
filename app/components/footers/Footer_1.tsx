@@ -198,9 +198,58 @@ export default function Footer_1() {
               </div>
             </div>
 
+            {/* Footer Links */}
+            {Object.entries(footerSections).map(([key, section]) => (
+              <div key={key}>
+                <h3 className="text-lg font-semibold mb-4 text-yellow-400">
+                  {section.title}
+                </h3>
+                <ul className="space-y-2">
+                  {section.links.map((link, index) => (
+                    <li key={index}>
+                      <a
+                        href={link.href}
+                        className="text-gray-300 hover:text-white hover:text-yellow-300 transition-colors duration-300 flex items-center group"
+                      >
+                        <ChevronRight className="w-3 h-3 mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <span className="group-hover:translate-x-1 transition-transform duration-300">
+                          {link.label}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>
+
+      {/* Newsletter Subscription */}
+      <div className="bg-gray-800 py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center justify-between space-y-4 lg:space-y-0">
+            <div className="text-center lg:text-left">
+              <h3 className="text-xl font-semibold mb-2">Stay Updated</h3>
+              <p className="text-gray-300">
+                Subscribe to get special offers, new product announcements and
+                deals
+              </p>
+            </div>
+            <div className="flex w-full lg:w-auto max-w-md">
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                className="flex-1 px-4 py-3 bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              />
+              <button className="bg-yellow-400 hover:bg-yellow-500 text-gray-800 px-6 py-3 font-semibold transition-colors duration-300">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </footer>
   );
 }
