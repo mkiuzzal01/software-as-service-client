@@ -250,6 +250,61 @@ export default function Footer_1() {
         </div>
       </div>
 
+      {/* Social Media & Payment */}
+      <div className="bg-gray-800 border-t border-gray-700 py-6">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col lg:flex-row items-center justify-between space-y-4 lg:space-y-0">
+            {/* Social Media Links */}
+            <div className="flex items-center space-x-4">
+              <span className="text-gray-300 mr-2">Follow us:</span>
+              {socialLinks.map((social, index) => {
+                const IconComponent = social.icon;
+                return (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-gray-700 hover:bg-yellow-400 text-white hover:text-gray-800 p-2 rounded-full transition-all duration-300 transform hover:scale-110"
+                    aria-label={social.label}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Payment Methods */}
+            <div className="flex items-center space-x-4">
+              <span className="text-gray-300">We Accept:</span>
+              <div className="flex items-center space-x-2">
+                {paymentMethods.map((method, index) => (
+                  <div
+                    key={index}
+                    className="bg-white rounded px-3 py-1 text-xs font-semibold text-gray-800"
+                  >
+                    {method}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="bg-gray-900 border-t border-gray-700 py-4">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center justify-between text-sm text-gray-400">
+            <div className="mb-2 md:mb-0">
+              © {currentYear} TRONICS Online Store. All rights reserved.
+            </div>
+            <div className="flex items-center space-x-4">
+              <span>Designed with ❤️ for tech enthusiasts</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }
