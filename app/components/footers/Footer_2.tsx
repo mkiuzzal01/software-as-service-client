@@ -43,7 +43,49 @@ export default function Footer() {
                     >
                       {cat.categoryName}
                     </Link>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
 
+          {/* Contact Info */}
+          <div className="col-span-2 md:col-span-1">
+            <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
+            <p className="text-[#E8FFD7] text-sm mb-1">
+              Email: support@yourshop.com
+            </p>
+            <p className="text-[#E8FFD7] text-sm mb-1">
+              Phone: +880-1234-567890
+            </p>
+            <p className="text-[#E8FFD7] text-sm">Address: Dhaka, Bangladesh</p>
+          </div>
+        </div>
+
+        {/* Bottom line */}
+        <div className="text-center mt-8 pt-6 border-t border-gray-700">
+          <div className="flex justify-center items-center space-x-4 mb-4">
+            {[
+              { icon: Facebook, name: "Facebook" },
+              { icon: Twitter, name: "Twitter" },
+              { icon: Instagram, name: "Instagram" },
+              { icon: Youtube, name: "YouTube" },
+            ].map(({ icon: Icon, name }, idx) => (
+              <Link
+                key={idx}
+                href="#"
+                aria-label={name}
+                className="p-2 text-[#E8FFD7] hover:text-white transition-colors bg-[#3E5F44]"
+              >
+                <Icon size={20} />
+              </Link>
+            ))}
+          </div>
+          <p className="text-[#E8FFD7] text-xs">
+            &copy; {year} YourShop. All rights reserved.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
